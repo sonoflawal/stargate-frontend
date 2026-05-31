@@ -1,0 +1,84 @@
+version: 2
+
+updates:
+  # ── npm (frontend) ──────────────────────────────────────────────────────────
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+
+    # Group PRs by dependency type so reviewers get one PR per category
+    # instead of one PR per package.
+    groups:
+      ui-dependencies:
+        comment: "UI libraries (React, Lucide, Tailwind, Storybook, etc.)"
+        patterns:
+          - "react"
+          - "react-dom"
+          - "lucide-react"
+          - "tailwindcss"
+          - "postcss"
+          - "autoprefixer"
+          - "@storybook/*"
+          - "storybook"
+          - "chromatic"
+          - "qrcode.react"
+
+      testing-dependencies:
+        comment: "Testing libraries (Jest, Playwright, Testing Library, MSW, etc.)"
+        patterns:
+          - "jest"
+          - "jest-*"
+          - "babel-jest"
+          - "@jest/*"
+          - "@types/jest"
+          - "@playwright/test"
+          - "@axe-core/*"
+          - "@testing-library/*"
+          - "msw"
+
+      build-tools:
+        comment: "Build tools and TypeScript toolchain"
+        patterns:
+          - "typescript"
+          - "next"
+          - "@types/node"
+          - "@types/react"
+          - "@types/react-dom"
+          - "@babel/*"
+          - "eslint"
+          - "eslint-*"
+          - "husky"
+          - "@commitlint/*"
+          - "commitlint"
+
+    # Keep PR count manageable
+    open-pull-requests-limit: 10
+
+    # Reviewers / labels can be added here when the team is set up
+    # reviewers:
+    #   - "your-github-team"
+    labels:
+      - "dependencies"
+      - "automated"
+
+  # ── GitHub Actions ──────────────────────────────────────────────────────────
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    groups:
+      github-actions:
+        comment: "GitHub Actions"
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "automated"
+      - "github-actions"
