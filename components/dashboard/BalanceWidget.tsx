@@ -1,12 +1,10 @@
 'use client';
 
-import useSWR from 'swr';
+import { useWalletBalance } from '@/hooks/useWalletBalance';
 import { Card } from '@/components/ui/Card';
-import { api } from '@/lib/api';
 
 export function BalanceWidget() {
-  const { data } = useSWR('balances', api.balances.get);
-  const balance = data ?? { usdc: '0', eurc: '0', xlm: '0' };
+  const { balance } = useWalletBalance();
 
   const sparklineData = Array.from({ length: 30 }, (_, i) => ({
     date: new Date(Date.now() - (29 - i) * 24 * 60 * 60 * 1000).toLocaleDateString(),
