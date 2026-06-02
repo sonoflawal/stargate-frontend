@@ -46,13 +46,13 @@ export default function ApiKeysPage() {
           <h1 className="text-2xl font-semibold text-ink">API Keys</h1>
           <p className="text-sm text-slate-500">Create and manage API keys for programmatic access.</p>
         </div>
-        <Button onClick={() => setShowCreate(true)}>Create key</Button>
+        <Button data-testid="create-api-key-button" onClick={() => setShowCreate(true)}>Create key</Button>
       </div>
 
-      <div className="rounded-md border border-slate-200 bg-white">
+      <div data-testid="api-keys-list" className="rounded-md border border-slate-200 bg-white">
         {keys.length > 0 ? (
           keys.map((key: any) => (
-            <div key={key.id} className="flex items-center justify-between border-b border-slate-100 p-4 text-sm">
+            <div key={key.id} data-testid={`api-key-row-${key.id}`} className="flex items-center justify-between border-b border-slate-100 p-4 text-sm">
               <div className="flex-1">
                 <div className="font-medium text-ink">{key.name}</div>
                 <div className="mt-1 text-xs text-slate-500">
@@ -61,8 +61,8 @@ export default function ApiKeysPage() {
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button className="bg-white text-ink ring-1 ring-slate-300" onClick={() => setRenaming(key.id)}>Rename</Button>
-                <Button className="bg-red-700" onClick={() => handleRevoke(key.id)}>Revoke</Button>
+                <Button data-testid={`rename-api-key-${key.id}`} className="bg-white text-ink ring-1 ring-slate-300" onClick={() => setRenaming(key.id)}>Rename</Button>
+                <Button data-testid={`revoke-api-key-${key.id}`} className="bg-red-700" onClick={() => handleRevoke(key.id)}>Revoke</Button>
               </div>
             </div>
           ))
@@ -75,18 +75,18 @@ export default function ApiKeysPage() {
         <Modal onClose={() => setShowCreate(false)}>
           <div className="space-y-4">
             <h2 className="text-lg font-semibold text-ink">Create API Key</h2>
-            <form action={handleCreate} className="space-y-3">
+            <form action={handleCreate} data-testid="create-api-key-form" className="space-y-3">
               <div>
                 <label className="block text-sm font-medium text-ink">Name</label>
-                <Input name="name" placeholder="e.g., Production API" required />
+                <Input name="name" data-testid="create-api-key-name" placeholder="e.g., Production API" required />
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink">Scopes (comma-separated)</label>
-                <Input name="scopes" placeholder="e.g., invoices:read, invoices:write" required />
+                <Input name="scopes" data-testid="create-api-key-scopes" placeholder="e.g., invoices:read, invoices:write" required />
               </div>
               <div className="flex gap-2">
-                <Button type="submit">Create</Button>
-                <Button type="button" className="bg-white text-ink ring-1 ring-slate-300" onClick={() => setShowCreate(false)}>Cancel</Button>
+                <Button type="submit" data-testid="create-api-key-submit">Create</Button>
+                <Button type="button" data-testid="create-api-key-cancel" className="bg-white text-ink ring-1 ring-slate-300" onClick={() => setShowCreate(false)}>Cancel</Button>
               </div>
             </form>
           </div>
@@ -99,9 +99,9 @@ export default function ApiKeysPage() {
             <h2 className="text-lg font-semibold text-ink">API Key Created</h2>
             <p className="text-sm text-slate-600">Save this key somewhere safe. You won't be able to see it again.</p>
             <div className="rounded-md bg-slate-100 p-3">
-              <code className="break-all font-mono text-xs text-slate-900">{showKey}</code>
+              <code data-testid="api-key-secret" className="break-all font-mono text-xs text-slate-900">{showKey}</code>
             </div>
-            <Button onClick={() => { navigator.clipboard.writeText(showKey); setShowKey(null); }}>Copy and close</Button>
+            <Button data-testid="copy-api-key-secret" onClick={() => { navigator.clipboard.writeText(showKey); setShowKey(null); }}>Copy and close</Button>
           </div>
         </Modal>
       )}
@@ -110,10 +110,10 @@ export default function ApiKeysPage() {
         <Modal onClose={() => setRenaming(null)}>
           <div className="space-y-4">
             <h2 className="text-lg font-semibold text-ink">Rename API Key</h2>
-            <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="New name" />
+            <Input data-testid="rename-api-key-name" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="New name" />
             <div className="flex gap-2">
-              <Button onClick={() => handleRename(renaming)}>Rename</Button>
-              <Button className="bg-white text-ink ring-1 ring-slate-300" onClick={() => setRenaming(null)}>Cancel</Button>
+              <Button data-testid="rename-api-key-submit" onClick={() => handleRename(renaming)}>Rename</Button>
+              <Button data-testid="rename-api-key-cancel" className="bg-white text-ink ring-1 ring-slate-300" onClick={() => setRenaming(null)}>Cancel</Button>
             </div>
           </div>
         </Modal>
